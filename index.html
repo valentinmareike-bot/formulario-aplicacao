@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vamos conversar sobre a sua voz?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e firme, como a Mareike falando com uma aluna na sala de aula
+   IDEA: um camarim de conversa, uma pergunta por vez, como uma primeira aula
+   PICTURE: ela cantando no palco, sob véu roxo, na abertura
+   COLOUR and TYPE: roxo #2E1038 dominante, creme no texto, magenta claro na palavra-chave, mostarda nos botões e na onda; Bricolage 800 + Newsreader itálico
+   LAYOUT: uma coluna calma; no computador, foto fixa à esquerda */
+:root{--roxo:#2E1038;--apoio:#4A1D5C;--mag:#D2338E;--magc:#F0559F;--mos:#E3AE2B;--creme:#FAF4E6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--roxo);color:var(--creme);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr)}
+.foto{display:none}.fotom{display:none}
+.painel{position:relative;min-height:100dvh;display:flex;flex-direction:column;padding:clamp(20px,6vw,48px) clamp(20px,8vw,64px)}
+@media(min-width:900px){
+ .app{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+ .foto{display:block;position:sticky;top:0;height:100dvh;background:url(foto.jpg) 60% 0/cover}
+ .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(46,16,56,.45) 0%,rgba(46,16,56,.45) 78%,rgba(46,16,56,.8) 92%,#2E1038 100%)}
+}
+header{display:flex;justify-content:flex-end;align-items:center;min-height:44px}
+.onda{display:flex;gap:6px;align-items:center;height:36px}
+.onda i{display:block;width:7px;border-radius:7px;background:var(--mos)}
+.onda i:nth-child(1){height:12px}.onda i:nth-child(2){height:24px}.onda i:nth-child(3){height:36px}.onda i:nth-child(4){height:20px}.onda i:nth-child(5){height:30px}.onda i:nth-child(6){height:14px}
+.barra{height:6px;border-radius:6px;background:var(--apoio);margin-top:18px;overflow:hidden;opacity:0;transition:opacity .3s}
+.barra b{display:block;height:100%;width:0;background:var(--mos);border-radius:6px;transition:width .4s ease}
+.on .barra{opacity:1}
+main{flex:1;display:flex;align-items:center;padding:28px 0}
+.tela{width:100%;max-width:620px;animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tela{animation:none}.barra b{transition:none}}
+.capa{position:relative}
+@media(max-width:899px){
+ .fotom{display:block;height:46vh;min-height:280px;margin:0 calc(-1*clamp(20px,8vw,64px)) 12px;background:linear-gradient(to bottom,rgba(46,16,56,.3) 0%,rgba(46,16,56,.3) 72%,rgba(46,16,56,.75) 88%,#2E1038 100%),url(foto.jpg) var(--pos,70% 35%)/cover}
+ .intro main{align-items:flex-start;padding-top:0}
+ .intro .painel{padding-top:0}
+ .intro .barra{display:none}
+ .intro header{position:absolute;top:20px;right:clamp(20px,8vw,64px);z-index:2}
+ .intro h1{font-size:clamp(34px,9vw,48px)}
+ .intro .intro-txt{font-size:16px}
+}
+h1{font-weight:800;font-size:clamp(38px,8vw,56px);line-height:1.04;margin:0 0 20px;text-wrap:balance;letter-spacing:-.01em}
+h1 em,h2 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:1.12em;color:var(--magc)}
+.intro-txt{max-width:34em;margin:0 0 28px;color:var(--creme)}
+.intro-txt p{margin:0 0 12px}
+.num{font-weight:800;font-size:clamp(64px,14vw,96px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--magc);margin:0 0 14px;letter-spacing:.02em}
+.op .k{flex:none;min-width:30px;height:30px;border-radius:9px;border:1.5px solid rgba(250,244,230,.55);display:grid;place-items:center;font-size:14px;font-weight:600}
+.op[aria-checked=true] .k{background:var(--mos);border-color:var(--mos);color:var(--roxo)}
+.secao{font-size:14px;font-weight:600;color:var(--magc);margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(26px,5.2vw,36px);line-height:1.12;margin:0 0 8px;text-wrap:balance}
+.dica{margin:0 0 22px;opacity:.82;font-size:16px}
+.campo{width:100%;font:inherit;font-size:20px;color:var(--creme);background:transparent;border:0;border-bottom:2px solid rgba(250,244,230,.45);padding:12px 2px;border-radius:0;outline:none}
+.campo:focus{border-bottom-color:var(--mos)}
+textarea.campo{min-height:150px;resize:vertical;border:2px solid rgba(250,244,230,.35);border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.5}
+textarea.campo:focus{border-color:var(--mos)}
+.campo::placeholder{color:rgba(250,244,230,.45)}
+.opcoes{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--creme);background:var(--apoio);border:2px solid transparent;border-radius:16px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.op:hover{border-color:rgba(227,174,43,.6)}
+.op:focus-visible{outline:3px solid var(--mos);outline-offset:2px}
+.op .m{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(250,244,230,.6);display:grid;place-items:center}
+.multi .op .m{border-radius:7px}
+.op[aria-checked=true]{border-color:var(--mos);background:#5a2670}
+.op[aria-checked=true] .m{background:var(--mos);border-color:var(--mos)}
+.op[aria-checked=true] .m::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--roxo)}
+.outro{margin-top:4px}
+.escala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.escala .op{justify-content:center;font-weight:800;font-size:22px;min-height:64px;padding:0}
+.escala .op .m{display:none}
+.rotulos{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:14px;opacity:.85}
+.rotulos span:last-child{text-align:right}
+.grade{display:grid;gap:8px}
+.dia{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px}
+.dia>span{font-weight:600}
+.turnos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.turnos .op{justify-content:center;min-height:46px;padding:6px;font-size:15px}
+.turnos .op .m{display:none}
+.acoes{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--mos);color:var(--roxo);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--creme);outline-offset:3px}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.voltar{font:inherit;font-size:16px;background:none;border:0;color:var(--creme);opacity:.8;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.atalho{font-size:14px;opacity:.6}
+.erro{color:var(--magc);font-size:15px;min-height:1.4em;margin-top:10px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:8px}
+.ass{font-weight:800;font-size:16px}
+.ass span{font-weight:400;opacity:.85;margin-left:6px}
+.passo{font-size:14px;opacity:.7}
+.fim h1{margin-bottom:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.atalho{display:none}.dia{grid-template-columns:minmax(0,1fr)}.dia>span{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <div class="foto" role="img" aria-label="Mareike Valentin cantando no palco, de corpo inteiro"></div>
+ <div class="painel">
+  <header><div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+  <div class="barra" aria-hidden="true"><b id="prog"></b></div>
+  <main id="palco" aria-live="polite"></main>
+  <footer><div class="ass">Mareike Valentin<span>@mareikeoficial</span></div><div class="passo" id="passo"></div></footer>
+ </div>
+</div>
+<script>
+{
+/* Endereço que recebe as respostas (Google Apps Script). Vazio = modo prévia. */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz9XJiCgoG4IttkOJCaEaQM2DFb8rP9OBYWBLf9P3eHKGowfGKjTRw3uP_Z48fK4WNS/exec';
+
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], TURNOS=['Manhã','Tarde','Noite'];
+const Q=[
+ {s:'Quem é você',id:'nome',t:'text',q:'Pra começar, qual é o seu nome?',req:1,ph:'Seu nome'},
+ {s:'Quem é você',id:'whatsapp',t:'tel',q:'Qual é o seu WhatsApp?',d:'Com DDD. É por lá que eu vou te chamar.',req:1,ph:'(47) 99999-9999'},
+ {s:'Quem é você',id:'instagram',t:'text',q:'E o seu @ no Instagram?',d:'Se quiser deixar.',ph:'@seuperfil'},
+ {s:'Quem é você',id:'idade',t:'one',q:'Quantos anos você tem?',o:['Até 17','18 a 29','30 a 44','45 a 59','60 ou mais'],req:1},
+ {s:'Quem é você',id:'cidade',t:'text',q:'Em que cidade você mora?',req:1,ph:'Sua cidade'},
+ {s:'Você e o canto',id:'ja_fez_aula',t:'one',q:'Você já fez aula de canto?',o:['Nunca','Sim, por pouco tempo','Sim, por mais de um ano','Faço aula atualmente'],req:1},
+ {s:'Você e o canto',id:'onde_canta',t:'multi',q:'Onde você canta hoje?',d:'Pode marcar mais de uma.',o:['Sozinha, em casa','Com família e amigos','Em coral ou grupo vocal','Em banda ou projeto próprio','Na igreja','Em apresentações e palco','Profissionalmente'],outro:1,req:1},
+ {s:'Você e o canto',id:'incomoda',t:'multi',q:'O que mais te incomoda hoje quando você canta?',d:'Pode marcar mais de uma.',o:['Não sinto que domino a minha voz','Acabo imitando os artistas que gosto','Afinação','Agudos ou graves','Respiração','A voz cansa ou fica rouca','Travo quando tem alguém ouvindo','Fico muito nervosa antes ou durante uma apresentação','Quero cantar com mais verdade e interpretação'],outro:1,req:1},
+ {s:'Você e o canto',id:'um_ano',t:'long',q:'Se a gente trabalhasse junto por um ano, o que você gostaria que tivesse mudado na sua voz e na sua relação com o canto?',d:'Escreve do seu jeito, sem pressa.',req:1},
+ {s:'Cantar na frente dos outros',id:'escala_palco',t:'scale',q:'Como você se sente quando canta na frente de outras pessoas?',l:['Tranquila, curto o momento','Travo completamente, evito sempre que posso'],req:1},
+ {s:'Cantar na frente dos outros',id:'situacao_evita',t:'long',q:'Tem alguma situação de canto que você evita ou adia hoje por medo ou insegurança? Me conta.',d:'Aqui é um espaço seguro, tá?',req:1},
+ {s:'Formato',id:'modalidade',t:'one',q:'Como você prefere estudar?',o:['Presencial, em Blumenau','Online','Tanto faz'],req:1},
+ {s:'Formato',id:'formato',t:'one',q:'Qual formato te chama mais atenção?',o:['Aula individual','Grupo vocal','Mentoria em grupo online','Ainda não sei, quero a sua orientação'],req:1},
+ {s:'Formato',id:'horarios',t:'grid',q:'Quais períodos funcionam pra você?',d:'Toque em todos os que dão certo na sua rotina.'},
+ {s:'Formato',id:'quando',t:'one',q:'Quando você gostaria de começar?',o:['O quanto antes','No início de 2027','Ainda estou pesquisando'],req:1},
+ {s:'Formato',id:'investimento',t:'one',q:'Qual investimento mensal cabe pra você hoje?',o:['Até R$ 400','De R$ 400 a R$ 550','De R$ 550 a R$ 700','Acima de R$ 700'],req:1},
+ {s:'Pra fechar',id:'como_conheceu',t:'one',q:'Como você me conheceu?',o:['Instagram','Indicação','Me viu cantando','Google'],outro:1,req:1},
+ {s:'Pra fechar',id:'autoriza_whatsapp',t:'consent',q:'Posso te chamar no WhatsApp pra gente conversar?',o:['Sim, pode me chamar no WhatsApp'],req:1}
+];
+const R={}; let i=-1;
+const palco=document.getElementById('palco'), prog=document.getElementById('prog'), passo=document.getElementById('passo'), app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{Object.assign(R,JSON.parse(localStorage.getItem('aplic-mv')||'{}'))}catch(e){}
+const salva=()=>{try{localStorage.setItem('aplic-mv',JSON.stringify(R))}catch(e){}};
+
+function intro(){
+ document.body.classList.add('intro');app.classList.remove('on');passo.textContent='';
+ palco.innerHTML='<div class="tela capa"><div class="fotom" role="img" aria-label="Mareike Valentin cantando"></div><h1>Vamos conversar sobre a sua <em>voz</em>?</h1><div class="intro-txt"><p>Que bom que você chegou até aqui. Esse é o primeiro passo pra gente se conhecer. Eu leio cada resposta com calma e, a partir do que você me contar, te indico o caminho que faz mais sentido pra você agora: aula individual, grupo vocal ou mentoria, aqui em Blumenau ou online.</p><p>Não tem resposta certa, tá? Quanto mais verdade você colocar aqui, melhor eu consigo te orientar. Leva uns 3 minutinhos.</p></div><button class="btn" id="go">Começar</button></div>';
+ document.getElementById('go').onclick=()=>ir(0);
+}
+function opc(q,multi){
+ const v=R[q.id], sel=o=>multi?(v||[]).includes(o):v===o;
+ let h='<div class="opcoes'+(multi?' multi':'')+'" role="'+(multi?'group':'radiogroup')+'">'+q.o.map((o,k)=>'<button type="button" class="op" role="'+(multi?'checkbox':'radio')+'" aria-checked="'+sel(o)+'" data-v="'+esc(o)+'"><span class="'+(multi?'m':'k')+'">'+(multi?'':(k+1))+'</span>'+esc(o)+'</button>').join('');
+ if(q.outro){const ov=R[q.id+'_outro']||'';h+='<button type="button" class="op" role="'+(multi?'checkbox':'radio')+'" aria-checked="'+(!!ov||sel('Outro'))+'" data-v="Outro"><span class="'+(multi?'m':'k')+'">'+(multi?'':(q.o.length+1))+'</span>Outro</button><input class="campo outro" id="outro" placeholder="Qual?" value="'+esc(ov)+'" '+((ov||sel('Outro'))?'':'hidden')+'>';}
+ return h+'</div>';
+}
+function ir(n){
+ i=n; document.body.classList.remove('intro'); app.classList.add('on');
+ const q=Q[i]; prog.style.width=(i/Q.length*100)+'%'; passo.textContent=(i+1)+' de '+Q.length;
+ let c='';
+ if(q.t==='text'||q.t==='tel') c='<input class="campo" id="f" type="'+(q.t==='tel'?'tel':'text')+'" autocomplete="'+(q.id==='nome'?'name':q.t==='tel'?'tel':'off')+'" placeholder="'+esc(q.ph||'')+'" value="'+esc(R[q.id]||'')+'">';
+ else if(q.t==='long') c='<textarea class="campo" id="f" placeholder="Escreva aqui...">'+esc(R[q.id]||'')+'</textarea>';
+ else if(q.t==='one'||q.t==='consent') c=opc(q,q.t==='consent');
+ else if(q.t==='multi') c=opc(q,1);
+ else if(q.t==='scale') c='<div class="escala" role="radiogroup">'+[1,2,3,4,5].map(n=>'<button type="button" class="op" role="radio" aria-checked="'+(R[q.id]===n)+'" data-v="'+n+'"><span class="m"></span>'+n+'</button>').join('')+'</div><div class="rotulos"><span>1: '+esc(q.l[0])+'</span><span>5: '+esc(q.l[1])+'</span></div>';
+ else if(q.t==='grid'){const g=R[q.id]||{};c='<div class="grade">'+DIAS.map(d=>'<div class="dia"><span>'+d+'</span><div class="turnos multi">'+TURNOS.map(t=>'<button type="button" class="op" role="checkbox" aria-checked="'+((g[d]||[]).includes(t))+'" data-d="'+d+'" data-v="'+t+'"><span class="m"></span>'+t+'</button>').join('')+'</div></div>').join('')+'</div>';}
+ const ult=i===Q.length-1;
+ palco.innerHTML='<div class="tela"><div class="num" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</div><p class="secao">'+esc(q.s)+'</p><h2>'+esc(q.q)+'</h2>'+(q.d?'<p class="dica">'+esc(q.d)+'</p>':'<div style="height:14px"></div>')+c+'<div class="erro" id="erro"></div><div class="acoes"><button class="btn" id="ok">'+(ult?'Enviar':'Continuar')+'</button>'+'<button class="voltar" id="volta">Voltar</button>'+(q.t==='text'||q.t==='tel'?'<span class="atalho">ou aperte Enter</span>':'')+'</div></div>';
+ const f=document.getElementById('f'); if(f){f.focus({preventScroll:true});f.addEventListener('input',()=>{R[q.id]=f.value;salva()});if(f.tagName==='INPUT')f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();avanca()}})}
+ palco.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>marca(q,b)));
+ const ot=document.getElementById('outro'); if(ot)ot.addEventListener('input',()=>{R[q.id+'_outro']=ot.value;salva()});
+ document.getElementById('ok').onclick=avanca;
+ document.getElementById('volta').onclick=()=>i>0?ir(i-1):intro();
+}
+function marca(q,b){
+ const v=b.dataset.v;
+ if(q.t==='grid'){const g=R[q.id]=R[q.id]||{},a=g[b.dataset.d]=g[b.dataset.d]||[],k=a.indexOf(v);k<0?a.push(v):a.splice(k,1);b.setAttribute('aria-checked',k<0);salva();return}
+ if(q.t==='scale'){R[q.id]=+v;salva();ir(i);setTimeout(avanca,260);return}
+ if(q.t==='multi'||q.t==='consent'){const a=R[q.id]=R[q.id]||[],k=a.indexOf(v);k<0?a.push(v):a.splice(k,1);b.setAttribute('aria-checked',k<0);
+  if(v==='Outro'){const ot=document.getElementById('outro');ot.hidden=k>=0;if(k<0)ot.focus();else{R[q.id+'_outro']='';ot.value=''}}salva();return}
+ R[q.id]=v;salva();
+ if(v==='Outro'){palco.querySelectorAll('.op').forEach(x=>x.setAttribute('aria-checked',x===b));const ot=document.getElementById('outro');ot.hidden=false;ot.focus();return}
+ if(q.outro)R[q.id+'_outro']='';
+ palco.querySelectorAll('.op').forEach(x=>x.setAttribute('aria-checked',x===b));setTimeout(avanca,260);
+}
+function valido(q){
+ const v=R[q.id];
+ if(!q.req)return'';
+ if(v==null||v===''||(Array.isArray(v)&&!v.length))return q.t==='long'||q.t==='text'||q.t==='tel'?'Essa aqui eu preciso que você responda, tá?':'Escolhe uma opção pra seguir.';
+ if(q.t==='tel'&&String(v).replace(/\D/g,'').length<10)return'Confere o número com DDD?';
+ if(q.t==='long'&&String(v).trim().length<3)return'Me conta um pouquinho mais?';
+ const temOutro=Array.isArray(v)?v.includes('Outro'):v==='Outro';
+ if(temOutro&&!(R[q.id+'_outro']||'').trim())return'Escreve qual é o outro?';
+ return'';
+}
+function avanca(){
+ const q=Q[i], e=valido(q); if(e){document.getElementById('erro').textContent=e;return}
+ i<Q.length-1?ir(i+1):envia();
+}
+async function envia(){
+ const ok=document.getElementById('ok');ok.disabled=true;ok.textContent='Enviando...';
+ const dados={enviado_em:new Date().toLocaleString('pt-BR'),...R};
+ dados.horarios=Object.entries(R.horarios||{}).filter(([d,a])=>a.length).map(([d,a])=>d+': '+a.join(', ')).join(' | ');
+ try{ if(ENDPOINT) await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}); }
+ catch(err){document.getElementById('erro').textContent='Não consegui enviar agora. Confere sua internet e tenta de novo?';ok.disabled=false;ok.textContent='Enviar';return}
+ try{localStorage.removeItem('aplic-mv')}catch(e){}
+ prog.style.width='100%';passo.textContent='';
+ palco.innerHTML='<div class="tela fim"><h1>Recebi, <em>obrigada</em>!</h1><div class="intro-txt"><p>Obrigada por confiar e me contar um pouco da sua história com a sua voz. Eu vou ler tudo com carinho e te chamo no WhatsApp em até 7 dias pra gente conversar sobre o melhor caminho pra você.</p><p>Enquanto isso, a gente se vê lá no Instagram.</p></div><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.instagram.com/mareikeoficial/">Ir pro @mareikeoficial</a></div>';
+}
+document.addEventListener('keydown',e=>{if(i<0||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const q=Q[i];if(q.t!=='one'&&q.t!=='scale')return;const n=+e.key;if(n>=1){const b=palco.querySelectorAll('.op')[n-1];if(b)b.click()}});
+intro();
+}
+</script>
+</body>
+</html>
